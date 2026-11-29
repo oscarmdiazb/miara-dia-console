@@ -1307,7 +1307,8 @@ const calAct=k=>(CAL_ACT.find(a=>a[0]===k)||["","?"])[1];
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const calDay=(s,o)=>new Date(s+"T12:00:00").toLocaleDateString("fr-FR",o||{weekday:"long",day:"numeric",month:"long"});
 const sameName=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
-const calMin=h=>{ const x=/(\d{1,2})\s*[h:.]?\s*(\d{2})?/i.exec(h||""); return x?(+x[1])*60+(+(x[2]||0)):9999 };
+const calMin=h=>{ const x=/(\d{1,2})\s*[h:.]?\s*(\d{2})?/i.exec(h||""); if(x) return (+x[1])*60+(+(x[2]||0));
+  return /apr[eè]s|midi|\bpm\b|soir/i.test(h||"")?780:/matin|\bam\b/i.test(h||"")?480:9999 };
 function calPeople(){ const out=[]; for(const p of [S.who,...CAL.data.events.flatMap(e=>e.people)]) if(p&&!out.some(q=>sameName(q,p))) out.push(p);
   return out.sort((a,b)=>a.localeCompare(b,"fr")) }
 async function calendarView(m,reload){
