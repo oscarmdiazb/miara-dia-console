@@ -72,6 +72,54 @@ a.btn{text-decoration:none;display:inline-block}
 .ca-consent{background:var(--warn-l);color:var(--warn)}.ca-baseline{background:var(--brand-l);color:var(--brand)}
 .ca-seance{background:var(--ok-l);color:var(--ok)}.ca-endline{background:var(--info-l);color:var(--info)}
 .ca-listes,.ca-autre{background:var(--grey-l);color:var(--muted)}
+/* 📅 week / month grid (2 Dec 2026). Phone (<760px): week = agenda, day by day; month = dots, tap a day */
+.calnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.calnav b{font-size:16px;margin-left:4px}.calnav b::first-letter{text-transform:uppercase}
+.wk{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.wkh{padding:8px 8px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+.wkh b::first-letter{text-transform:uppercase}
+.wkh.today{background:var(--brand-l)}.wkh.today b{color:var(--brand)}
+.wkh .wkadd{margin-left:auto;border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+.wkh .wkadd:hover{color:var(--brand)}
+.wkl{padding:8px;color:var(--muted);font-size:12.5px;font-weight:600;border-bottom:1px solid var(--line)}
+.wkcell{padding:6px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:84px;cursor:copy}
+.wkcell.today{background:color-mix(in srgb,var(--brand-l) 45%,transparent)}
+.wkcell.pastd{background:var(--bg)}
+.wkcl,.wkempty,.wkpast{display:none}
+.wkc{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:6px 7px;background:var(--card);cursor:pointer;font-size:12.5px;line-height:1.35;min-width:0}
+.wkc:hover{border-color:var(--brand)}
+.wkc.past{opacity:.55}
+.wkc .chip{font-size:11px;padding:1px 7px;white-space:normal;display:inline-block}
+.wkc .wks{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.wkc .calppl{font-size:12px}
+.wkc .wkn{color:var(--muted);font-size:11.5px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.wkt{display:flex;gap:4px;align-items:flex-start}
+.wkpin{margin-left:auto;text-decoration:none;flex:none}
+.cb-consent{border-left-color:var(--warn)}.cb-baseline{border-left-color:var(--brand)}.cb-seance{border-left-color:var(--ok)}.cb-endline{border-left-color:var(--info)}
+.mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.moh{padding:6px;font-size:12px;font-weight:700;color:var(--muted);text-align:center;border-bottom:1px solid var(--line)}
+.mod{min-height:96px;padding:4px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.mod:nth-child(7n+1){border-left:0}
+.mod.out{background:var(--bg);color:var(--muted)}.mod.out .mc{opacity:.6}
+.mod.today .mon{background:var(--brand);color:var(--on-brand)}
+.mod.sel{outline:2px solid var(--brand);outline-offset:-2px}
+.mon{font-size:12px;font-weight:700;align-self:flex-start;border-radius:999px;padding:0 6px;min-width:22px;text-align:center}
+.mc{font-size:11.5px;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.mc.past{opacity:.55}
+.mdots{display:none;gap:3px;flex-wrap:wrap}.mdots i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.mdots i.cb-consent{background:var(--warn)}.mdots i.cb-baseline{background:var(--brand)}.mdots i.cb-seance{background:var(--ok)}.mdots i.cb-endline{background:var(--info)}
+@media (max-width:760px){
+  .wk{display:block;border:0;background:none;overflow:visible}
+  .wkl{display:none}
+  .wkh{border:1px solid var(--line);border-radius:10px 10px 0 0;background:var(--card);margin-top:10px;font-size:14px}
+  .wkcell{border:1px solid var(--line);border-top:0;min-height:0;background:var(--card);cursor:default}
+  .wkcell.none{display:none}
+  .wkcl{display:block;color:var(--muted);font-size:12px;font-weight:600}
+  .wkempty{display:block;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:8px;background:var(--card);color:var(--muted);font-size:13px}
+  .wkc{font-size:13.5px}.wkc .wks{font-size:14.5px}.wkc .wkn{-webkit-line-clamp:unset;display:block}
+  .mod{min-height:52px}.mc{display:none}.mdots{display:flex}
+  .wk.hidepast .pd{display:none}.wkpast{display:block;width:100%;margin-bottom:2px}
+}
 .calgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .calgrid label,.calnote{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
 .calgrid input,.calgrid select,#cfnew{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 10px;font-size:16px;width:100%}
@@ -1301,7 +1349,10 @@ async function visitsView(m){
 // ---------------------------------------------------------------- 📅 Calendrier
 // Who goes where, when, to do what. The team writes it here (anyone logged in can add or change a visit).
 // Table miara_calendar, RPC miara_calendar_api (list / save / delete). School names and first names only.
-const CAL={data:null,view:load("miara_cal_view")==="school"?"school":"day",who:load("miara_cal_who"),past:false,edit:null};
+// Views (2 Dec 2026): "week" (grid, default) · "month" (grid) · "day" (old list) · "school". Phone: week = agenda, month = dots.
+const CAL={data:null,view:["week","month","day","school"].includes(load("miara_cal_view2"))?load("miara_cal_view2"):"week",who:load("miara_cal_who"),past:false,edit:null,anchor:null,sel:null};
+const CAL_VIEWS=[["week","Semaine"],["month","Mois"],["day","Liste"],["school","Par collège"]];
+const CAL_SLOT=["Matin","Après-midi","Heure ?"];
 const CAL_ACT=[["consent","Formulaires de consentement"],["baseline","Enquête de base"],["seance","Séance (cercle)"],["endline","Enquête finale"],["listes","Listes de classe"],["autre","Autre"]];
 const calAct=k=>(CAL_ACT.find(a=>a[0]===k)||["","?"])[1];
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -1309,6 +1360,10 @@ const calDay=(s,o)=>new Date(s+"T12:00:00").toLocaleDateString("fr-FR",o||{weekd
 const sameName=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
 const calMin=h=>{ const x=/(\d{1,2})\s*[h:.]?\s*(\d{2})?/i.exec(h||""); if(x) return (+x[1])*60+(+(x[2]||0));
   return /apr[eè]s|midi|\bpm\b|soir/i.test(h||"")?780:/matin|\bam\b/i.test(h||"")?480:9999 };
+const calAdd=(s,n)=>{ const d=new Date(s+"T12:00:00"); d.setDate(d.getDate()+n); return ymd(d) };
+const calMon=s=>calAdd(s,-((new Date(s+"T12:00:00").getDay()+6)%7));   // Monday of that week
+const calSlot=h=>{ const t=calMin(h); return t===9999?2:t<720?0:1 };   // 0 Matin · 1 Après-midi · 2 no hour
+const calPlain=h=>!h||/^\s*(matin|apr[eè]s[- ]?midi)\s*$/i.test(h);   // hour says only the slot
 function calPeople(){ const out=[]; for(const p of [S.who,...CAL.data.events.flatMap(e=>e.people)]) if(p&&!out.some(q=>sameName(q,p))) out.push(p);
   return out.sort((a,b)=>a.localeCompare(b,"fr")) }
 async function calendarView(m,reload){
@@ -1324,16 +1379,58 @@ async function calendarView(m,reload){
   const D=CAL.data, today=ymd(new Date()), tomorrow=ymd(new Date(Date.now()+864e5)), people=calPeople();
   const gps=Object.fromEntries(D.schools.map(s=>[s.school,s]));
   if(CAL.who && !people.some(p=>sameName(p,CAL.who))) CAL.who="";
-  const ev=D.events.filter(e=>(CAL.past||e.day>=today)&&(!CAL.who||e.people.some(p=>sameName(p,CAL.who))));
+  const mine=D.events.filter(e=>!CAL.who||e.people.some(p=>sameName(p,CAL.who)));   // team filter only (grids show the past faded)
+  const ev=mine.filter(e=>CAL.past||e.day>=today);
   const nPast=D.events.filter(e=>e.day<today).length;
+  const grid=CAL.view==="week"||CAL.view==="month";
+  if(!CAL.anchor) CAL.anchor=today;
+  if(!CAL.sel) CAL.sel=today;
+  const pin=e=>gps[e.school]?`<a class="wkpin" target="_blank" rel="noopener" title="Voir sur la carte" href="https://www.google.com/maps/search/?api=1&query=${gps[e.school].lat},${gps[e.school].lon}">📍</a>`:"";
+  const ppl=e=>`<div class="calppl">👥 ${e.people.length?e.people.map(p=>`<span class="${sameName(p,S.who)?"me":""}">${esc(p)}</span>`).join(", "):`<i class="sec">personne encore</i>`}</div>`;
+  const card=e=>`<div class="wkc cb-${e.activity} ${e.day<today?"past":""}" data-id="${e.id}" role="button" tabindex="0" title="Modifier">
+      <div class="wkt"><span class="chip ca-${e.activity}">${esc(calAct(e.activity))}</span>${pin(e)}</div>
+      ${calPlain(e.hour)?"":`<div class="sec">🕗 ${esc(e.hour)}</div>`}<b class="wks">${esc(e.school||"—")}</b>${ppl(e)}
+      ${e.note?`<div class="wkn">${esc(e.note)}</div>`:""}</div>`;
+  const badge=d=>d===today?`<span class="chip s-valide">Aujourd'hui</span>`:d===tomorrow?`<span class="chip s-a_revoir">Demain</span>`:"";
   const row=(e,bySchool)=>`<div class="calev" data-id="${e.id}">
       <div class="calwhen">${bySchool?`<b>${esc(calDay(e.day,{weekday:"short",day:"numeric",month:"short"}))}</b>`:""}<span>${esc(e.hour)}</span></div>
       <div class="calbody"><div><span class="chip ca-${e.activity}">${esc(calAct(e.activity))}</span>${bySchool?"":` <b>${esc(e.school||"—")}</b>`}</div>
         <div class="calppl">👥 ${e.people.length?e.people.map(p=>`<span class="${sameName(p,S.who)?"me":""}">${esc(p)}</span>`).join(", "):`<i class="sec">personne encore</i>`}</div>
         ${e.note?`<div class="sec" style="white-space:pre-wrap">${esc(e.note)}</div>`:""}</div>
       <div class="calbtn">${!bySchool&&gps[e.school]?`<a class="btn small" target="_blank" rel="noopener" title="Voir sur la carte" href="https://www.google.com/maps/search/?api=1&query=${gps[e.school].lat},${gps[e.school].lon}">📍</a>`:""}<button class="btn small" data-a="edit">Modifier</button></div></div>`;
-  let body;
-  if(CAL.view==="day"){
+  let body, nav="";
+  if(CAL.view==="week"){
+    const mon=calMon(CAL.anchor), all=[...Array(7)].map((_,i)=>calAdd(mon,i));
+    const W=mine.filter(e=>e.day>=mon&&e.day<=all[6]);
+    const days=all.filter((d,i)=>i<5||W.some(e=>e.day===d));   // Sat / Sun only when something is planned
+    const slots=W.some(e=>calSlot(e.hour)===2)?[0,1,2]:[0,1];
+    nav=`<b>${esc(calDay(mon,{day:"numeric",month:"short"}))} – ${esc(calDay(all[6],{day:"numeric",month:"short",year:"numeric"}))}</b><span class="sec">· ${W.length} visite${W.length>1?"s":""}</span>`;
+    const pd=days.filter(d=>d<today), pdn=W.filter(e=>e.day<today).length;
+    let h=(pd.length?`<button class="btn small wkpast" id="wkpast">${CAL.wkpast?"Cacher":"Voir"} les jours passés (${pd.length} jour${pd.length>1?"s":""}, ${pdn} visite${pdn>1?"s":""})</button>`:"")+`<div class="wk ${CAL.wkpast?"":"hidepast"}" style="grid-template-columns:84px repeat(${days.length},minmax(0,1fr))">`;
+    slots.forEach((s,j)=>h+=`<div class="wkl" style="grid-column:1;grid-row:${j+2}">${CAL_SLOT[s]}</div>`);
+    h+=`<div class="wkl" style="grid-column:1;grid-row:1"></div>`;
+    days.forEach((d,i)=>{ const L=W.filter(e=>e.day===d);
+      h+=`<div class="wkh ${d===today?"today":""} ${d<today?"pd":""}" style="grid-column:${i+2};grid-row:1"><b>${esc(calDay(d,{weekday:"short",day:"numeric",month:"short"}))}</b>${badge(d)}<button class="wkadd" data-day="${d}" title="Ajouter une visite ce jour">＋</button></div>`;
+      slots.forEach((s,j)=>{ const C=L.filter(e=>calSlot(e.hour)===s);
+        h+=`<div class="wkcell ${d===today?"today":""} ${d<today?"pastd pd":""} ${C.length?"":"none"}" style="grid-column:${i+2};grid-row:${j+2}" data-day="${d}" data-slot="${s}">${C.length?`<span class="wkcl">${CAL_SLOT[s]}</span>`:""}${C.map(card).join("")}</div>` });
+      if(!L.length) h+=`<div class="wkempty ${d<today?"pd":""}">Rien de prévu.</div>`;
+    });
+    body=h+`</div>`;
+  }else if(CAL.view==="month"){
+    const first=CAL.anchor.slice(0,8)+"01", next=calAdd(first,32).slice(0,8)+"01", start=calMon(first);
+    const n=Math.ceil((Math.round((new Date(next+"T12:00:00")-new Date(start+"T12:00:00"))/864e5))/7)*7;
+    const M=mine.filter(e=>e.day>=first&&e.day<next);
+    nav=`<b>${esc(calDay(first,{month:"long",year:"numeric"}))}</b><span class="sec">· ${M.length} visite${M.length>1?"s":""}</span>`;
+    let h=`<div class="mo">${["lun.","mar.","mer.","jeu.","ven.","sam.","dim."].map(x=>`<div class="moh">${x}</div>`).join("")}`;
+    for(let i=0;i<n;i++){ const d=calAdd(start,i), L=mine.filter(e=>e.day===d);
+      h+=`<div class="mod ${d<first||d>=next?"out":""} ${d===today?"today":""} ${d===CAL.sel?"sel":""}" data-day="${d}"><span class="mon">${+d.slice(8)}</span>
+        ${L.map(e=>`<div class="mc ca-${e.activity} ${e.day<today?"past":""}" data-id="${e.id}" title="${esc(calAct(e.activity)+" · "+(e.hour||"")+" · "+e.school+" · "+e.people.join(", "))}">${calSlot(e.hour)===0?"M":calSlot(e.hour)===1?"AM":"·"} ${esc((e.school||"—").replace(/^CEG\s+/i,""))}</div>`).join("")}
+        <div class="mdots">${L.map(e=>`<i class="cb-${e.activity}"></i>`).join("")}</div></div>` }
+    const S2=mine.filter(e=>e.day===CAL.sel);
+    body=h+`</div><div class="card" style="margin-top:10px"><div class="calday"><b>${esc(calDay(CAL.sel))}</b>${badge(CAL.sel)}
+      <span class="meta">${S2.length} visite${S2.length>1?"s":""} <button class="btn small" data-day="${CAL.sel}" id="caladdsel">＋</button></span></div>
+      ${S2.length?S2.map(e=>row(e,false)).join(""):`<div class="sec" style="padding:4px 0">Rien de prévu. Touchez un autre jour.</div>`}</div>`;
+  }else if(CAL.view==="day"){
     const days=[...new Set(ev.map(e=>e.day))];
     body=days.length?days.map(d=>{ const L=ev.filter(e=>e.day===d);
       return `<div class="card"><div class="calday"><b>${esc(calDay(d))}</b>${d===today?`<span class="chip s-valide">Aujourd'hui</span>`:d===tomorrow?`<span class="chip s-a_revoir">Demain</span>`:""}
@@ -1349,14 +1446,29 @@ async function calendarView(m,reload){
   m.innerHTML=`${CAL.edit?calForm(people):""}
     <div class="help"><b>Calendrier de l'équipe.</b> Qui va où, quand, pour faire quoi. Tout le monde peut ajouter ou corriger une visite. Votre prénom est en <b style="color:var(--brand)">bleu</b>.</div>
     <div class="calbar">
-      <div class="calseg"><button data-v="day" class="${CAL.view==="day"?"on":""}">Par jour</button><button data-v="school" class="${CAL.view==="school"?"on":""}">Par collège</button></div>
+      <div class="calseg">${CAL_VIEWS.map(v=>`<button data-v="${v[0]}" class="${CAL.view===v[0]?"on":""}">${v[1]}</button>`).join("")}</div>
       <select id="calwho" aria-label="Qui"><option value="">Toute l'équipe</option>${people.map(p=>`<option ${sameName(p,CAL.who)?"selected":""}>${esc(p)}${sameName(p,S.who)?" (moi)":""}</option>`).join("")}</select>
-      ${nPast?`<label class="sec" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="calpast" ${CAL.past?"checked":""} style="width:auto;padding:0"> Voir aussi le passé (${nPast})</label>`:""}
+      ${nPast&&!grid?`<label class="sec" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="calpast" ${CAL.past?"checked":""} style="width:auto;padding:0"> Voir aussi le passé (${nPast})</label>`:""}
       ${CAL.edit?"":`<button class="btn primary" id="caladd" style="margin-left:auto">＋ Ajouter une visite</button>`}
-    </div>${body}`;
+    </div>${grid?`<div class="calnav"><button class="btn small" data-step="-1" title="Avant">‹</button><button class="btn small" data-step="0">Aujourd'hui</button><button class="btn small" data-step="1" title="Après">›</button>${nav}</div>`:""}${body}`;
   const open=e=>{ CAL.edit=e; calendarView(m); const f=$("#calform"); if(f) f.scrollIntoView({block:"start"}) };
-  const blank=school=>({id:null,day:today,hour:"",activity:"baseline",school:school||"",people:[],note:""});
-  m.querySelectorAll(".calseg button").forEach(b=>b.onclick=()=>{ CAL.view=b.dataset.v; store("miara_cal_view",CAL.view); calendarView(m) });
+  const blank=(school,day,hour)=>({id:null,day:day||today,hour:hour||"",activity:"baseline",school:school||"",people:[],note:""});
+  const editId=id=>{ const e=D.events.find(x=>x.id===+id); if(e) open({...e,people:[...e.people]}) };
+  m.querySelectorAll(".calseg button").forEach(b=>b.onclick=()=>{ CAL.view=b.dataset.v; store("miara_cal_view2",CAL.view); calendarView(m) });
+  m.querySelectorAll(".calnav [data-step]").forEach(b=>b.onclick=()=>{ const k=+b.dataset.step;
+    if(!k){ CAL.anchor=today; CAL.sel=today }
+    else if(CAL.view==="week") CAL.anchor=calAdd(calMon(CAL.anchor),7*k);
+    else { const d=new Date(CAL.anchor.slice(0,8)+"15T12:00:00"); d.setMonth(d.getMonth()+k); CAL.anchor=ymd(d).slice(0,8)+"01";
+      CAL.sel=CAL.anchor.slice(0,7)===today.slice(0,7)?today:CAL.anchor }
+    calendarView(m) });
+  m.querySelectorAll(".wkc").forEach(c=>{ c.onclick=ev=>{ if(!ev.target.closest("a")) editId(c.dataset.id) };
+    c.onkeydown=ev=>{ if(ev.key==="Enter") editId(c.dataset.id) } });
+  if($("#wkpast")) $("#wkpast").onclick=()=>{ CAL.wkpast=!CAL.wkpast; calendarView(m) };   // phone only
+  m.querySelectorAll(".wkadd,#caladdsel").forEach(b=>b.onclick=()=>open(blank("",b.dataset.day)));
+  m.querySelectorAll(".wkcell").forEach(c=>c.onclick=ev=>{ if(ev.target.closest(".wkc")||matchMedia("(max-width:760px)").matches) return;
+    open(blank("",c.dataset.day,c.dataset.slot==="2"?"":CAL_SLOT[c.dataset.slot])) });
+  m.querySelectorAll(".mod").forEach(c=>c.onclick=ev=>{ const x=ev.target.closest(".mc"); if(x) return editId(x.dataset.id);
+    CAL.sel=c.dataset.day; calendarView(m) });
   $("#calwho").onchange=e=>{ CAL.who=e.target.value.replace(/ \(moi\)$/,""); store("miara_cal_who",CAL.who||undefined); calendarView(m) };
   if($("#calpast")) $("#calpast").onchange=e=>{ CAL.past=e.target.checked; calendarView(m) };
   if($("#caladd")) $("#caladd").onclick=()=>open(blank());
