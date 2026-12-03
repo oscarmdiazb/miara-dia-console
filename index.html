@@ -1592,16 +1592,26 @@ async function consentView(m){
 // ---------------------------------------------------------------- 📊 Rapports (read only)
 // Finished reports for the team, made by code (baseline: Dropbox data_work/1_baseline/code/1_hfc/8_team_report.R,
 // sent by console/push_report.py). Numbers only, no names. The report carries its own FR/EN switch.
+// Several reports (3 Dec 2026): pills on top, one per row of miara_reports (newest first). Second one: the pupils'
+// anonymous letters about periods (console/push_letters.py). Link …/#lettres opens it.
 async function reportView(m){
   m.innerHTML=`<div class="loading">Chargement…</div>`;
-  let r;
-  try{ r=await api({action:"get",name:"baseline"},"miara_report_api") }
+  let r, list=[];
+  try{
+    const l=await api({action:"list"},"miara_report_api");
+    if(!l.ok && l.error==="mot_de_passe") return loginView("Le mot de passe a changé.");
+    list=(l.ok&&l.reports)||[];
+    if(!S.rep||!list.some(x=>x.name===S.rep)) S.rep=list.some(x=>x.name===load("miara_rep"))?load("miara_rep"):(list.some(x=>x.name==="baseline")?"baseline":(list[0]||{}).name||"baseline");
+    r=await api({action:"get",name:S.rep},"miara_report_api") }
   catch(e){ m.innerHTML=`<div class="empty">Erreur: ${esc(e.message)} <button class="btn small" onclick="render(true)">Réessayer</button></div>`; return }
   if(!r.ok && r.error==="mot_de_passe") return loginView("Le mot de passe a changé.");
   if(!r.ok){ m.innerHTML=`<div class="empty">Pas encore de rapport.<br>Oscar lance <code>python3 console/push_report.py</code>.</div>`; return }
+  const pills=list.length>1?`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${list.map(x=>
+    `<button class="btn small${x.name===S.rep?" primary":""}" data-rep="${esc(x.name)}">${esc(x.title||x.name)}</button>`).join("")}</div>`:"";
   // Shadow DOM: the report's own CSS (.bar, .who, .card…) and the console's CSS do not touch each other.
-  m.innerHTML=`<div class="card rpt" style="padding:12px"><div id="rpthost"></div>
+  m.innerHTML=pills+`<div class="card rpt" style="padding:12px"><div id="rpthost"></div>
     <p class="sec" style="margin-top:14px">Mis à jour : ${when(r.updated_at)}</p></div>`;
+  m.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{ S.rep=b.dataset.rep; store("miara_rep",S.rep); reportView(m) });
   const sh=$("#rpthost").attachShadow({mode:"open"});
   // The report has its own dark colors under @media (prefers-color-scheme:dark). That follows the computer,
   // not the console's ☀️/🌙 button → light text on a light page. Make it follow the console instead.
@@ -2226,6 +2236,7 @@ if(/^#(calendrier|calendar|agenda)$/i.test(location.hash)) S.tab="cal";
 if(/^#(visites|visits)$/i.test(location.hash)) S.tab="visits";
 if(/^#(listes|lists|rosters)$/i.test(location.hash)) S.tab="rosters";
 if(/^#(rapport|rapports|report|reports)$/i.test(location.hash)) S.tab="report";
+if(/^#(lettres|letters)$/i.test(location.hash)){ S.tab="report"; S.rep="lettres" }
 if(/^#(consentements?|consent)$/i.test(location.hash)) S.tab="consent";
 if(S.tab==="todo"){ S.tab="audio"; S.view="todo" }
 if(!TABS.some(t=>t[0]===S.tab)) S.tab="audio";
